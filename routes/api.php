@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ContactController;
+
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -26,3 +28,7 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::put('/appointments/{id}/status',[AppointmentController::class,'updateStatus']);
     Route::delete('/appointments/{id}',[AppointmentController::class,'destroy']);
 });
+// Contact
+Route::post('/contact', [ContactController::class, 'store']);
+Route::middleware('auth:sanctum')->get('/contacts', [ContactController::class, 'index']);
+
