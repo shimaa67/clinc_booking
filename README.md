@@ -39,17 +39,6 @@
 
 ---
 
-## طريقة تشغيل المشروع محليًا
-
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate --seed
-php artisan serve
-
-
----
 ## حسابات جاهزة (Seeder)
 
 ### الأدمن
@@ -84,3 +73,13 @@ Authorization: Bearer <token>
 ### Contact
 - POST /api/contact
 - GET /api/contacts
+
+
+## طريقة تشغيل المشروع محليًا
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
